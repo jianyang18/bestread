@@ -2,8 +2,9 @@ import './globals.css';
 import {Toaster} from 'sonner';
 import {Analytics} from '@vercel/analytics/next';
 import localFont from 'next/font/local';
-import {Jost} from 'next/font/google';
+import {Jost, Newsreader} from 'next/font/google';
 import {PwaRegister} from '@/components/pwa-register';
+import {SignatureFooter} from '@/components/signature-footer';
 
 // handwritten voice: the Inspiration Hand font (latin only; other glyphs fall back)
 const inspirationHand = localFont({
@@ -14,6 +15,9 @@ const inspirationHand = localFont({
 
 // quiet voice: light sans for body, captions and nav
 const jost = Jost({subsets: ['latin'], weight: ['300', '400'], variable: '--font-jost', display: 'swap'});
+
+// the signature footer only, as on thisisjian.com
+const newsreader = Newsreader({subsets: ['latin'], weight: '400', variable: '--font-newsreader', display: 'swap'});
 
 export const metadata = {
 	title: {default: 'bestRead | minimalist reading tracker', template: '%s | bestRead'},
@@ -48,13 +52,14 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(!t){
 
 export default function RootLayout({children}) {
 	return (
-		<html lang="en" suppressHydrationWarning className={`${inspirationHand.variable} ${jost.variable}`}>
+		<html lang="en" suppressHydrationWarning className={`${inspirationHand.variable} ${jost.variable} ${newsreader.variable}`}>
 			<head>
 				<script dangerouslySetInnerHTML={{__html: themeScript}} />
 			</head>
 			<body>
-				<div className="flex flex-col min-h-screen px-4 py-6 sm:px-6 md:pt-14">
+				<div className="flex flex-col min-h-dvh px-4 py-6 sm:px-6 md:pt-14">
 					<main className="max-w-2xl mx-auto w-full space-y-8">{children}</main>
+					<SignatureFooter />
 				</div>
 				<Toaster
 					theme="system"

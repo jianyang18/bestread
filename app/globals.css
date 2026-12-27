@@ -264,3 +264,149 @@ input[type='number'] {
 		transition: none;
 	}
 }
+
+/* signature footer, brought over from thisisjian.com */
+.sign {
+	--sign-blue: #0a6fd6;
+	--sign-marker: 0.42;
+	text-align: center;
+	font: 400 14.5px/24px var(--font-newsreader), Georgia, serif;
+	letter-spacing: normal;
+	text-transform: none;
+	color: hsl(var(--muted-foreground));
+}
+.dark .sign {
+	--sign-blue: #7cc4ff;
+	--sign-marker: 0.62;
+}
+.sign button {
+	position: relative;
+	isolation: isolate;
+	display: inline-block;
+	height: 24px;
+	padding: 0 5px;
+	margin: 0 3px;
+	vertical-align: top;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	-webkit-touch-callout: none;
+	user-select: none;
+}
+.sign button:focus-visible {
+	outline: 2px solid var(--sign-blue);
+	outline-offset: 3px;
+}
+/* a finger-sized target around the small signature */
+.sign button::after {
+	content: '';
+	position: absolute;
+	inset: -12px -8px;
+}
+.sign .name {
+	display: block;
+	height: 17px;
+	width: auto;
+	margin-top: 4px;
+	overflow: visible;
+	fill: hsl(var(--foreground));
+	stroke: hsl(var(--foreground));
+	stroke-width: 3.5;
+	stroke-linejoin: round;
+}
+.sign .marker {
+	position: absolute;
+	z-index: -1;
+	left: -2px;
+	top: 2px;
+	width: calc(100% + 4px);
+	height: 21px;
+	rotate: -0.7deg;
+	overflow: visible;
+	pointer-events: none;
+}
+.sign .marker path {
+	fill: none;
+	stroke: #3f9bf0;
+	stroke-opacity: var(--sign-marker);
+	stroke-width: 12;
+	stroke-dasharray: 1 1.2;
+	stroke-dashoffset: 1.1;
+	transition: stroke-dashoffset 0.55s cubic-bezier(0.45, 0.05, 0.35, 1) 0.65s;
+}
+.sign .marker path + path {
+	transition: stroke-dashoffset 0.42s cubic-bezier(0.3, 0.1, 0.3, 1) 1.16s;
+}
+.sign.drawn .marker path {
+	stroke-dashoffset: 0;
+}
+.sign i {
+	margin: 0 9px 0 5px;
+	font-style: normal;
+	opacity: 0.55;
+}
+.sign .goodbye {
+	white-space: nowrap;
+}
+.sign .heart {
+	display: inline;
+	width: 12px;
+	height: 12px;
+	margin-left: 5px;
+	vertical-align: -1px;
+	fill: var(--sign-blue);
+}
+.sign .wave {
+	position: fixed;
+	z-index: 40;
+	left: 0;
+	top: 0;
+	width: 88px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition:
+		opacity 0.18s,
+		visibility 0s 0.18s;
+}
+.sign .wave.on {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 0.18s;
+}
+.sign .wave img {
+	display: block;
+	width: 100%;
+	transform-origin: 50% 100%;
+	animation: sign-sway 1.1s ease-in-out infinite alternate paused;
+}
+.sign .wave.on img {
+	animation-play-state: running;
+}
+@keyframes sign-sway {
+	from {
+		rotate: -2.5deg;
+	}
+	to {
+		rotate: 2.5deg;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.sign .wave img {
+		animation: none;
+	}
+	.sign .marker path,
+	.sign .marker path + path {
+		transition: none;
+	}
+}
+/* keep the line on one row on small phones; the narrowest wrap, without a stray bar */
+@media (max-width: 385px) {
+	.sign {
+		font-size: 13px;
+	}
+}
+@media (max-width: 345px) {
+	.sign i {
+		display: none;
+	}
+}
